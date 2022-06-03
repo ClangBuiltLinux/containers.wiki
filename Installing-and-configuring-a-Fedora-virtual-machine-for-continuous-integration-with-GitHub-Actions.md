@@ -44,3 +44,13 @@ After that, you should see the newly created virtual machine added to the list o
 I uploaded a video going through this entire process for the more visually inclined:
 
 [![YouTube video](https://img.youtube.com/vi/X0wPPtHUjbs/maxresdefault.jpg)](https://youtu.be/X0wPPtHUjbs)
+
+If you need to uninstall the virtual machine for any reason (like starting over), run the following commands on the host (replace `fedora` if you used a different name during `ci/install-vm.py`).
+
+```
+$ virsh destroy fedora
+$ virsh undefine fedora || virsh undefine --nvram fedora
+$ virsh vol-delete --pool default fedora.qcow2
+```
+
+Make sure to remove the runner in the "Runners" section of the repository settings if it has been set up already (force removing is okay because there is no risk of leaking credentials, given the entire disk has been removed with the final command above).
